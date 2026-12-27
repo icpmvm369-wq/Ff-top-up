@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fast Delivery — FF Diamonds</title>
+  <style>
+    :root {
+      --bg: #f6f8f7;
+      --surface: #ffffff;
+      --hero-bg: #e4f5ea;
+      --text: #111827;
+      --muted: #6b7280;
+      --green: #169c5b;
+      --green-dark: #117a47;
+      --pill: #111315;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      padding: 16px;
+    }
+
+    .wrap {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: var(--hero-bg);
+      border: 1px solid #ccebd8;
+      border-radius: 20px;
+      padding: 24px 20px;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--pill);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 26px;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 15px;
+      margin-bottom: 12px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .packs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .pack {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      background: #fff;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .pack.active {
+      border-color: var(--green);
+      background: #eefaf2;
+    }
+
+    .pack strong {
+      display: block;
+      font-size: 15px;
+    }
+
+    .pack span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 16px;
+      font-weight: 700;
+      background: var(--green);
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--green-dark);
+    }
+
+    .note {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="badge">Тез жеткирүү • 24/7</div>
+      <h1>Fast Delivery — FF Diamonds</h1>
+      <p class="subtitle">Free Fire алмаздарын ID аркылуу тез жүктөө. Буйрутма түз эле WhatsApp аркылуу кабыл алынат.</p>
+    </section>
+
+    <section class="card">
+      <label for="playerId">Free Fire ID</label>
+      <input id="playerId" type="text" inputmode="numeric" placeholder="Мисалы: 1234567890" />
+
+      <label>Пакетти тандаңыз</label>
+      <div class="packs" id="packs">
+        <button type="button" class="pack active" data-pack="100 Diamonds (120 сом)">
+          <strong>100 💎</strong>
+          <span>120 сом</span>
+        </button>
+        <button type="button" class="pack" data-pack="310 Diamonds (350 сом)">
+          <strong>310 💎</strong>
+          <span>350 сом</span>
+        </button>
+        <button type="button" class="pack" data-pack="520 Diamonds (580 сом)">
+          <strong>520 💎</strong>
+          <span>580 сом</span>
+        </button>
+        <button type="button" class="pack" data-pack="1060 Diamonds (1150 сом)">
+          <strong>1060 💎</strong>
+          <span>1150 сом</span>
+        </button>
+      </div>
+
+      <label for="payment">Төлөм ыкмасы</label>
+      <select id="payment">
+        <option value="MBANK">MBANK</option>
+        <option value="O!Деньги">O!Деньги</option>
+        <option value="MegaPay">MegaPay</option>
+        <option value="Элкарт / Которуу">Элкарт / Которуу</option>
+      </select>
+
+      <button type="button" class="btn" id="orderBtn">WhatsApp аркылуу буйрутма берүү</button>
+      <p class="note">Байланыш: +996 221 179 746</p>
+    </section>
+  </div>
+
+  <script>
+    const WHATSAPP_PHONE = "996221179746";
+    let selectedPack = "100 Diamonds (120 сом)";
+
+    document.querySelectorAll(".pack").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".pack").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedPack = btn.dataset.pack;
+      });
+    });
+
+    document.getElementById("orderBtn").addEventListener("click", () => {
+      const playerId = document.getElementById("playerId").value.trim();
+      const payment = document.getElementById("payment").value;
+
+      if (!playerId) {
+        alert("Сураныч, Free Fire ID жазыңыз.");
+        return;
+      }
+
+      const text = `Саламатсызбы! Free Fire Top-Up буйрутма:\n• ID: ${playerId}\n• Пакет: ${selectedPack}\n• Төлөм: ${payment}`;
+      const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+  </script>
+</body>
+</html>
