@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fast Delivery — FF Diamonds &amp; CFG</title>
+  <style>
+    :root {
+      --bg: #f6f8f7;
+      --surface: #ffffff;
+      --hero-bg: #e4f5ea;
+      --text: #111827;
+      --muted: #6b7280;
+      --green: #169c5b;
+      --green-dark: #117a47;
+      --pill: #111315;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.45; }
+    .wrap { max-width: 640px; margin: 0 auto; padding: 14px 16px 84px; }
+
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.2rem; color: var(--green); }
+    .brand span { color: var(--text); font-weight: 700; }
+    .cart-btn {
+      background: var(--pill); color: #fff; border: none; border-radius: 12px;
+      padding: 10px 14px; font-weight: 700; font-size: 0.92rem; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+
+    .hero {
+      margin-top: 14px;
+      background: var(--hero-bg);
+      border-radius: 22px;
+      padding: 24px 20px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      align-items: center;
+      gap: 12px;
+    }
+    .hero h1 { font-size: 1.9rem; line-height: 1.12; font-weight: 800; margin-bottom: 10px; }
+    .hero p { color: #374151; font-size: 0.96rem; margin-bottom: 16px; }
+    .btn-green {
+      display: inline-block; background: var(--green); color: #fff;
+      text-decoration: none; border: none; border-radius: 12px;
+      padding: 12px 18px; font-weight: 700; font-size: 0.95rem; cursor: pointer;
+    }
+    .btn-green:hover { background: var(--green-dark); }
+    .hero-art { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 3.1rem; }
+
+    h2 { font-size: 1.55rem; font-weight: 800; margin: 24px 0 12px; }
+    .search-box {
+      width: 100%; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 13px 15px; font-size: 1rem; color: var(--text);
+      margin-bottom: 14px; outline: none;
+    }
+    .search-box:focus { border-color: var(--green); }
+
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tab {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+    }
+    .tab.active { background: var(--green); color: #fff; border-color: var(--green); }
+
+    .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    }
+    .thumb {
+      height: 170px; background: #eef3ef;
+      display: flex; align-items: center; justify-content: center; font-size: 4rem;
+    }
+    .card-body { padding: 16px; }
+    .card-title { font-size: 1.25rem; font-weight: 800; margin-bottom: 4px; }
+    .card-desc { color: var(--muted); font-size: 0.94rem; margin-bottom: 12px; }
+    .card-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .price { font-size: 1.15rem; font-weight: 800; color: var(--green-dark); }
+    .add-btn {
+      background: var(--pill); color: #fff; border: none; border-radius: 10px;
+      padding: 9px 14px; font-weight: 700; cursor: pointer;
+    }
+    .add-btn:hover { background: var(--green); }
+
+    .cfg-box {
+      margin-top: 24px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 18px;
+    }
+    .kv { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #f0f2f4; font-size: 0.95rem; }
+    .kv:last-child { border-bottom: none; }
+
+    /* Себет модалы */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+      display: none; align-items: flex-end; justify-content: center; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 640px; background: var(--surface);
+      border-radius: 22px 22px 0 0; padding: 20px; max-height: 85vh; overflow-y: auto;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .close-btn { background: #f3f4f6; border: none; border-radius: 10px; padding: 8px 12px; font-weight: 700; cursor: pointer; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .qty-controls { display: flex; align-items: center; gap: 8px; }
+    .qty-btn { width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-weight: 800; cursor: pointer; }
+    .field { width: 100%; padding: 11px 13px; border: 1px solid var(--border); border-radius: 12px; margin-top: 10px; font-size: 0.95rem; }
+    .total-row { display: flex; justify-content: space-between; font-size: 1.15rem; font-weight: 800; margin: 14px 0; }
+    .checkout-btn { width: 100%; text-align: center; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">⚡ Fast <span>Delivery</span></div>
+    <button class="cart-btn" id="openCartBtn" type="button">🛒 Себет (<span id="cartCount">0</span>)</button>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h1>Керектүү товар — тез жеткирүү!</h1>
+        <p>Free Fire алмаз пакеттери жана настройкалар. Пакет тандаңыз, себетке кошуңуз жана WhatsApp аркылуу заказ бериңиз.</p>
+        <a class="btn-green" href="#catalog">Товарларды көрүү</a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div>💎</div>
+        <div>🚚</div>
+      </div>
+    </section>
+
+    <section id="catalog">
+      <h2>Биздин товарлар</h2>
+      <input class="search-box" id="searchInput" type="search" placeholder="Товар издөө..." />
+
+      <div class="tabs">
+        <button class="tab active" data-cat="all" type="button">Баары</button>
+        <button class="tab" data-cat="diamonds" type="button">Алмаздар</button>
+        <button class="tab" data-cat="cfg" type="button">Настройка (CFG)</button>
+      </div>
+
+      <div class="grid" id="productGrid"></div>
+    </section>
+
+    <section class="cfg-box" id="settings">
+      <h2>Акысыз настройка үлгүсү</h2>
+      <div class="kv"><span>Обзор</span><strong>195</strong></div>
+      <div class="kv"><span>КК (Red Dot)</span><strong>188</strong></div>
+      <div class="kv"><span>2x / 4x Прицел</span><strong>175 / 160</strong></div>
+      <div class="kv"><span>DPI</span><strong>480–600 (телефонго жараша)</strong></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="cartModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Себет</h3>
+        <button class="close-btn" id="closeCartBtn" type="button">Жабуу</button>
+      </div>
+      <div id="cartItems"></div>
+      <input class="field" id="playerIdInput" type="text" placeholder="Free Fire Player ID (мисалы: 123456789)" />
+      <div class="total-row">
+        <span>Жалпы:</span>
+        <span id="cartTotal">0 сом</span>
+      </div>
+      <a class="btn-green checkout-btn" id="whatsappCheckout" href="#" target="_blank" rel="noopener">WhatsApp аркылуу заказ берүү</a>
+    </div>
+  </div>
+
+  <script>
+    const PHONE = "996221179746";
+    const PRODUCTS = [
+      { id: "d110", name: "110 Алмаз", desc: "Player ID аркылуу тез толуктоо", price: 90, cat: "diamonds", icon: "💎" },
+      { id: "d341", name: "341 Алмаз", desc: "Эң популярдуу пакет", price: 290, cat: "diamonds", icon: "💠" },
+      { id: "d572", name: "572 Алмаз", desc: "Бонус + тез жеткирүү", price: 400, cat: "diamonds", icon: "🔷" },
+      { id: "d1166", name: "1166 Алмаз", desc: "Ири ивенттер үчүн", price: 770, cat: "diamonds", icon: "👑" },
+      { id: "cfg1", name: "Headshot CFG + DPI", desc: "Телефон моделине ылайык чувствительность", price: 120, cat: "cfg", icon: "🎯" }
+    ];
+
+    let activeCat = "all";
+    let query = "";
+    const cart = {};
+
+    const gridEl = document.getElementById("productGrid");
+    const cartCountEl = document.getElementById("cartCount");
+    const cartModal = document.getElementById("cartModal");
+    const cartItemsEl = document.getElementById("cartItems");
+    const cartTotalEl = document.getElementById("cartTotal");
+    const waLinkEl = document.getElementById("whatsappCheckout");
+    const playerIdEl = document.getElementById("playerIdInput");
+
+    function renderProducts() {
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = activeCat === "all" || p.cat === activeCat;
+        const matchQuery = p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+      gridEl.innerHTML = filtered.map(p => `
+        <article class="card">
+          <div class="thumb">${p.icon}</div>
+          <div class="card-body">
+            <div class="card-title">${p.name}</div>
+            <div class="card-desc">${p.desc}</div>
+            <div class="card-foot">
+              <div class="price">${p.price} сом</div>
+              <button class="add-btn" type="button" onclick="addToCart('${p.id}')">+ Себетке</button>
+            </div>
+          </div>
+        </article>
+      `).join("") || '<p style="color:#6b7280">Товар табылган жок.</p>';
+    }
+
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      updateCartUI();
+    }
+
+    function changeQty(id, delta) {
+      if (!cart[id]) return;
+      cart[id] += delta;
+      if (cart[id] <= 0) delete cart[id];
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const entries = Object.entries(cart);
+      let count = 0;
+      let total = 0;
+      const lines = [];
+
+      cartItemsEl.innerHTML = entries.length ? entries.map(([id, qty]) => {
+        const p = PRODUCTS.find(x => x.id === id);
+        if (!p) return "";
+        count += qty;
+        total += p.price * qty;
+        lines.push(`- ${p.name} x${qty} (${p.price * qty} сом)`);
+        return `
+          <div class="cart-item">
+            <div>
+              <strong>${p.name}</strong><br />
+              <small style="color:#6b7280">${p.price * qty} сом</small>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" type="button" onclick="changeQty('${id}', -1)">-</button>
+              <span>${qty}</span>
+              <button class="qty-btn" type="button" onclick="changeQty('${id}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("") : '<p style="color:#6b7280;padding:12px 0">Себет бош.</p>';
+
+      cartCountEl.textContent = count;
+      cartTotalEl.textContent = `${total} сом`;
+
+      const pid = playerIdEl.value.trim();
+      const text = entries.length
+        ? `Салам! Заказ бергим келет:\n${lines.join("\n")}\nЖалпы: ${total} сом${pid ? `\nPlayer ID: ${pid}` : ""}`
+        : `Салам! Free Fire алмаз / настройка боюнча сурайын дегем.`;
+
+      waLinkEl.href = `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
+    }
+
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        renderProducts();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      query = e.target.value.trim().toLowerCase();
+      renderProducts();
+    });
+
+    playerIdEl.addEventListener("input", updateCartUI);
+    document.getElementById("openCartBtn").addEventListener("click", () => cartModal.classList.add("open"));
+    document.getElementById("closeCartBtn").addEventListener("click", () => cartModal.classList.remove("open"));
+    cartModal.addEventListener("click", e => { if (e.target === cartModal) cartModal.classList.remove("open"); });
+
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
